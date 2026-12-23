@@ -1,6 +1,8 @@
 package main
 
 import (
+	"runtime"
+
 	"github.com/egoist/mygo"
 )
 
@@ -28,6 +30,9 @@ func (a *app) setupAppMenu() {
 func (a *app) showMain() {
 	if a.win == nil {
 		return
+	}
+	if runtime.GOOS == "darwin" && mygo.App.ActivationPolicy() == mygo.ActivationPolicyAccessory {
+		mygo.App.Dock.Show()
 	}
 	a.win.Show()
 	a.win.Focus()

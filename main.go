@@ -5,6 +5,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -339,6 +340,9 @@ func main() {
 			}
 			e.PreventDefault()
 			a.win.Hide()
+			if runtime.GOOS == "darwin" && a.tray != nil {
+				mygo.App.Dock.Hide()
+			}
 		})
 		// 点 Dock 图标时把窗口叫回来（macOS 无可见窗口时）
 		mygo.App.OnActivate(func(hasVisibleWindows bool) {
